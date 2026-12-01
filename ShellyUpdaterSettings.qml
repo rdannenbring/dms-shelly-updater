@@ -4,6 +4,7 @@ import Quickshell
 import qs.Common
 import qs.Modules.Plugins
 import qs.Widgets
+import qs.DCommon.Widgets
 
 PluginSettings {
     id: root
@@ -11,7 +12,7 @@ PluginSettings {
 
     readonly property string defaultTerminal: Quickshell.env("TERMINAL") || "kitty"
 
-    // Which settings tab is active (see the DankTabBar near the bottom).
+    // Which settings tab is active (see the DTabBar near the bottom).
     property int currentTab: 0
 
     // Track dependent settings so sub-options can show/hide reactively.
@@ -106,7 +107,7 @@ PluginSettings {
             elide: cc.multiline ? Text.ElideNone : Text.ElideRight
             verticalAlignment: Text.AlignVCenter
         }
-        DankActionButton {
+        DActionButton {
             id: copyBtn
             anchors.right: parent.right
             anchors.rightMargin: Theme.spacingXS
@@ -177,7 +178,7 @@ PluginSettings {
                 font.weight: Font.Medium
                 color: Theme.surfaceText
             }
-            DankActionButton {
+            DActionButton {
                 id: resetBtn
                 anchors.verticalCenter: parent.verticalCenter
                 buttonSize: 26
@@ -186,7 +187,7 @@ PluginSettings {
                 iconColor: Theme.surfaceVariantText
                 tooltipText: "Reset to default (" + sr.defaultValue + (sr.unit ? " " + sr.unit : "") + ")"
                 visible: sr.value !== sr.defaultValue
-                // DankSlider reassigns its own `value` on drag, which breaks the
+                // DSlider reassigns its own `value` on drag, which breaks the
                 // `value: sr.value` binding — so push the default into the slider
                 // directly, then update our own value (which persists it).
                 onClicked: {
@@ -203,7 +204,7 @@ PluginSettings {
             wrapMode: Text.WordWrap
             visible: sr.description !== ""
         }
-        DankSlider {
+        DSlider {
             id: dankSlider
             width: parent.width
             value: sr.value
@@ -276,14 +277,14 @@ PluginSettings {
                 width: 40; height: 40
                 radius: Theme.cornerRadius
                 color: Theme.secondaryHover
-                DankIcon {
+                DIcon {
                     anchors.centerIn: parent
                     name: iconRoot.value || "help"
                     size: Theme.iconSize
                     color: Theme.primary
                 }
             }
-            DankTextField {
+            DTextField {
                 id: field
                 width: parent.width - 40 - Theme.spacingM
                 anchors.verticalCenter: parent.verticalCenter
@@ -305,7 +306,7 @@ PluginSettings {
                     color: pickHover.containsMouse ? Theme.primaryHoverLight : Theme.surfaceContainerHigh
                     border.width: iconRoot.value === modelData ? 2 : 0
                     border.color: Theme.primary
-                    DankIcon {
+                    DIcon {
                         anchors.centerIn: parent
                         name: modelData
                         size: Theme.iconSize - 2
@@ -344,7 +345,7 @@ PluginSettings {
         width: parent.width
         height: 45 + Theme.spacingM
 
-        DankTabBar {
+        DTabBar {
             id: settingsTabBar
             width: Math.min(parent.width, 720)
             height: 45
@@ -977,7 +978,7 @@ PluginSettings {
                     font.pixelSize: Theme.fontSizeSmall
                     color: Theme.surfaceVariantText
                 }
-                DankActionButton {
+                DActionButton {
                     id: promptResetBtn
                     anchors.verticalCenter: parent.verticalCenter
                     buttonSize: 26

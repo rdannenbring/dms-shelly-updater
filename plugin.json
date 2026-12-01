@@ -10,7 +10,7 @@
     "component": "./ShellyUpdater.qml",
     "settings": "./ShellyUpdaterSettings.qml",
     "capabilities": ["dankbar-widget", "control-center-widget"],
-    "requires_dms": ">=1.4.0",
+    "requires_dms": ">=2.0.0",
     "permissions": [
         "process",
         "settings_read",

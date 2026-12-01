@@ -9,6 +9,7 @@ import qs.Common
 import qs.Services
 import qs.Widgets
 import qs.Modules.Plugins
+import qs.DCommon.Widgets
 
 PluginComponent {
     id: root
@@ -290,7 +291,7 @@ PluginComponent {
                 color: Theme.primary
             }
         }
-        DankIcon {
+        DIcon {
             anchors.centerIn: parent
             visible: !siImage.visible
             name: si.fallbackIcon
@@ -3620,7 +3621,7 @@ PluginComponent {
         sourceComponent: ShellyTooltip {}
     }
 
-    // Multi-line tooltip (DankTooltip is hard-locked to a single elided line).
+    // Multi-line tooltip (DTooltip is hard-locked to a single elided line).
     // Modeled on DankTooltip's layershell + positioning, with word wrap.
     component ShellyTooltip: PanelWindow {
         id: tt
@@ -3842,7 +3843,7 @@ PluginComponent {
             verticalItemAlignment: Grid.AlignVCenter
 
             // Busy status icon (spinner / error), shown alone.
-            DankIcon {
+            DIcon {
                 id: statusIcon
                 visible: busyState
                 name: {
@@ -3869,7 +3870,7 @@ PluginComponent {
                 color: Theme.error
                 visible: showFail && root.showCount && countFirst
             }
-            DankIcon {
+            DIcon {
                 visible: showFail
                 name: root.iconFailures
                 size: pillIconSize
@@ -3889,7 +3890,7 @@ PluginComponent {
                 color: Theme.primary
                 visible: showUpd && root.showCount && countFirst
             }
-            DankIcon {
+            DIcon {
                 visible: showUpd
                 name: root.iconUpdates
                 size: pillIconSize
@@ -3903,7 +3904,7 @@ PluginComponent {
             }
 
             // Up-to-date / idle icon.
-            DankIcon {
+            DIcon {
                 visible: showIdle
                 name: root.iconDefault
                 size: pillIconSize
@@ -4024,7 +4025,7 @@ PluginComponent {
             id: fbbRow
             anchors.centerIn: parent
             spacing: Theme.spacingXS
-            DankIcon { anchors.verticalCenter: parent.verticalCenter; name: fbb.icon; size: Theme.iconSize - 6; color: Theme.error }
+            DIcon { anchors.verticalCenter: parent.verticalCenter; name: fbb.icon; size: Theme.iconSize - 6; color: Theme.error }
             StyledText {
                 anchors.verticalCenter: parent.verticalCenter
                 text: fbb.label
@@ -4140,7 +4141,7 @@ PluginComponent {
                     font.pixelSize: Theme.fontSizeMedium
                     color: root._externalBusy ? Theme.warning : (root.hasError ? Theme.error : Theme.surfaceVariantText)
                 }
-                DankActionButton {
+                DActionButton {
                     buttonSize: 28
                     iconName: "refresh"
                     iconSize: 18
@@ -4166,7 +4167,7 @@ PluginComponent {
             width: uv.contentWidth
             spacing: Theme.spacingXS
             visible: !uv.embedded && uv.allItems.length > 0
-            DankIcon {
+            DIcon {
                 anchors.verticalCenter: parent.verticalCenter
                 name: "info"
                 size: Theme.fontSizeSmall + 2
@@ -4214,7 +4215,7 @@ PluginComponent {
                 anchors.verticalCenter: parent.verticalCenter
                 spacing: Theme.spacingS
 
-                DankIcon {
+                DIcon {
                     anchors.verticalCenter: parent.verticalCenter
                     name: "block"
                     size: Theme.iconSize - 6
@@ -4242,7 +4243,7 @@ PluginComponent {
                     elide: Text.ElideRight
                 }
             }
-            DankIcon {
+            DIcon {
                 id: heldChevron
                 anchors.right: parent.right
                 anchors.rightMargin: Theme.spacingM
@@ -4257,7 +4258,7 @@ PluginComponent {
         // description, version or source. Shown only when there is
         // something to filter. Hidden when embedded (the CC panel keeps the
         // list compact; filtering lives in the full popout).
-        DankTextField {
+        DTextField {
             width: uv.contentWidth
             height: visible ? 40 : 0
             visible: !uv.embedded && uv.allItems.length > 0
@@ -4299,7 +4300,7 @@ PluginComponent {
                 anchors.rightMargin: Theme.spacingS
                 anchors.verticalCenter: parent.verticalCenter
                 spacing: Theme.spacingS
-                DankIcon {
+                DIcon {
                     anchors.verticalCenter: parent.verticalCenter
                     name: "error"
                     size: Theme.iconSize - 4
@@ -4353,7 +4354,7 @@ PluginComponent {
                     spacing: 2
                     Row {
                         spacing: Theme.spacingS
-                        DankIcon {
+                        DIcon {
                             anchors.verticalCenter: parent.verticalCenter
                             name: "error"
                             size: Theme.iconSize - 4
@@ -4411,7 +4412,7 @@ PluginComponent {
                 anchors.margins: Theme.spacingM
                 anchors.verticalCenter: parent.verticalCenter
                 spacing: Theme.spacingS
-                DankIcon {
+                DIcon {
                     anchors.verticalCenter: parent.verticalCenter
                     name: "system_update_alt"
                     size: Theme.iconSize - 4
@@ -4453,7 +4454,7 @@ PluginComponent {
                     anchors.rightMargin: Theme.spacingS
                     anchors.verticalCenter: parent.verticalCenter
                     spacing: Theme.spacingS
-                    DankIcon {
+                    DIcon {
                         anchors.verticalCenter: parent.verticalCenter
                         name: "newspaper"
                         size: Theme.iconSize - 4
@@ -4518,7 +4519,7 @@ PluginComponent {
                                 anchors.leftMargin: Theme.spacingXS
                                 anchors.rightMargin: Theme.spacingXS
                                 spacing: Theme.spacingS
-                                DankIcon {
+                                DIcon {
                                     anchors.verticalCenter: parent.verticalCenter
                                     name: "open_in_new"
                                     size: Theme.iconSize - 8
@@ -4586,7 +4587,7 @@ PluginComponent {
                 font.pixelSize: Theme.fontSizeMedium
             }
 
-            DankListView {
+            DListView {
                 anchors.fill: parent
                 anchors.margins: Theme.spacingS
                 visible: uv.displayItems.length > 0
@@ -4743,7 +4744,7 @@ PluginComponent {
                         // terminal (never --no-confirm). Always offered as a pre-emptive
                         // option; highlighted amber when the package is flagged
                         // review-required (a changed PKGBUILD that skipped silently).
-                        DankActionButton {
+                        DActionButton {
                             anchors.verticalCenter: parent.verticalCenter
                             visible: rowCanInteractive
                             buttonSize: 30
@@ -4764,7 +4765,7 @@ PluginComponent {
                                 uv.dismissRequested();
                             }
                         }
-                        DankActionButton {
+                        DActionButton {
                             anchors.verticalCenter: parent.verticalCenter
                             buttonSize: 30
                             iconName: "download"
@@ -4797,7 +4798,7 @@ PluginComponent {
             Row {
                 anchors.centerIn: parent
                 spacing: Theme.spacingS
-                DankIcon { name: "download"; size: Theme.iconSize; color: Theme.primary; anchors.verticalCenter: parent.verticalCenter }
+                DIcon { name: "download"; size: Theme.iconSize; color: Theme.primary; anchors.verticalCenter: parent.verticalCenter }
                 StyledText {
                     anchors.verticalCenter: parent.verticalCenter
                     text: "Update All"
@@ -4856,7 +4857,7 @@ PluginComponent {
                         font.weight: active ? Font.Medium : Font.Normal
                         color: active ? Theme.primary : Theme.surfaceVariantText
                     }
-                    DankIcon {
+                    DIcon {
                         anchors.verticalCenter: parent.verticalCenter
                         visible: active
                         name: sc.asc ? "arrow_upward" : "arrow_downward"
@@ -4898,7 +4899,7 @@ PluginComponent {
             id: fcRow
             anchors.centerIn: parent
             spacing: 3
-            DankIcon {
+            DIcon {
                 anchors.verticalCenter: parent.verticalCenter
                 visible: fc.icon !== ""
                 name: fc.icon
@@ -5069,7 +5070,7 @@ PluginComponent {
         Item {
             width: dv.contentWidth
             height: 40
-            DankActionButton {
+            DActionButton {
                 id: backBtn
                 anchors.left: parent.left
                 anchors.verticalCenter: parent.verticalCenter
@@ -5125,7 +5126,7 @@ PluginComponent {
                 spacing: Theme.spacingS
                 width: parent.width - Theme.spacingL * 2
                 visible: root.detailLoading || root.detailError !== ""
-                DankIcon {
+                DIcon {
                     anchors.horizontalCenter: parent.horizontalCenter
                     name: root.detailError !== "" ? "error" : "hourglass_top"
                     size: Theme.iconSize
@@ -5231,7 +5232,7 @@ PluginComponent {
             Row {
                 anchors.centerIn: parent
                 spacing: Theme.spacingS
-                DankIcon { name: "download"; size: Theme.iconSize; color: Theme.primary; anchors.verticalCenter: parent.verticalCenter }
+                DIcon { name: "download"; size: Theme.iconSize; color: Theme.primary; anchors.verticalCenter: parent.verticalCenter }
                 StyledText {
                     anchors.verticalCenter: parent.verticalCenter
                     text: "Update This Package"
@@ -5314,7 +5315,7 @@ PluginComponent {
         Row {
             anchors.centerIn: parent
             spacing: Theme.spacingXS
-            DankIcon { name: icon; size: Theme.iconSize - 2; color: Theme.surfaceText; anchors.verticalCenter: parent.verticalCenter }
+            DIcon { name: icon; size: Theme.iconSize - 2; color: Theme.surfaceText; anchors.verticalCenter: parent.verticalCenter }
             StyledText {
                 anchors.verticalCenter: parent.verticalCenter
                 text: label
@@ -5348,7 +5349,7 @@ PluginComponent {
         Row {
             anchors.centerIn: parent
             spacing: Theme.spacingXS
-            DankIcon {
+            DIcon {
                 anchors.verticalCenter: parent.verticalCenter
                 name: seg.segIcon
                 size: Theme.iconSize - 6
@@ -5439,7 +5440,7 @@ PluginComponent {
                     anchors.rightMargin: Theme.spacingXS
                     anchors.verticalCenter: parent.verticalCenter
                     spacing: Theme.spacingXS
-                    DankIcon { anchors.verticalCenter: parent.verticalCenter; name: "error"; size: Theme.iconSize - 6; color: Theme.error }
+                    DIcon { anchors.verticalCenter: parent.verticalCenter; name: "error"; size: Theme.iconSize - 6; color: Theme.error }
                     StyledText {
                         anchors.verticalCenter: parent.verticalCenter
                         text: root.failureCount + (root.failureCount === 1 ? " update needs attention" : " updates need attention")
@@ -5497,7 +5498,7 @@ PluginComponent {
                     color: ccRefreshHover.containsMouse ? Theme.primaryHoverLight : Theme.surfaceContainerHigh
                     opacity: root.isChecking ? 0.6 : 1.0
                     Behavior on color { ColorAnimation { duration: Theme.shortDuration } }
-                    DankIcon {
+                    DIcon {
                         id: ccRefreshIcon
                         anchors.centerIn: parent
                         name: "refresh"
@@ -5674,7 +5675,7 @@ PluginComponent {
         Item {
             width: hyv.contentWidth
             height: 40
-            DankActionButton {
+            DActionButton {
                 id: histBack
                 anchors.left: parent.left
                 anchors.verticalCenter: parent.verticalCenter
@@ -5703,7 +5704,7 @@ PluginComponent {
                     font.pixelSize: Theme.fontSizeSmall
                     color: Theme.surfaceVariantText
                 }
-                DankActionButton {
+                DActionButton {
                     buttonSize: 28
                     iconName: "refresh"
                     iconSize: 18
@@ -5714,7 +5715,7 @@ PluginComponent {
         }
 
         // Text filter — search history by package name or version.
-        DankTextField {
+        DTextField {
             width: hyv.contentWidth
             height: 40
             visible: root.historyCombined.length > 0
@@ -5786,7 +5787,7 @@ PluginComponent {
                 font.pixelSize: Theme.fontSizeMedium
             }
 
-            DankListView {
+            DListView {
                 anchors.fill: parent
                 anchors.margins: Theme.spacingS
                 visible: hyv.displayItems.length > 0
@@ -5832,7 +5833,7 @@ PluginComponent {
                             height: 24
                             radius: 12
                             color: Theme.withAlpha(accent, isFailed ? 0.18 : (isDowngrade ? 0.20 : 0.15))
-                            DankIcon {
+                            DIcon {
                                 anchors.centerIn: parent
                                 name: isFailed ? "error" : (isDowngrade ? "arrow_downward" : "arrow_upward")
                                 size: Theme.fontSizeSmall + 2
@@ -5891,7 +5892,7 @@ PluginComponent {
                                         id: aiChipRow
                                         anchors.centerIn: parent
                                         spacing: 1
-                                        DankIcon {
+                                        DIcon {
                                             anchors.verticalCenter: parent.verticalCenter
                                             name: "neurology"
                                             size: Theme.fontSizeSmall - 1
@@ -5934,7 +5935,7 @@ PluginComponent {
                         }
 
                         // Click affordance — only failed rows are clickable.
-                        DankIcon {
+                        DIcon {
                             id: chev
                             anchors.verticalCenter: parent.verticalCenter
                             visible: isFailed
@@ -5988,7 +5989,7 @@ PluginComponent {
         Item {
             width: fdv.contentWidth
             height: 52
-            DankActionButton {
+            DActionButton {
                 id: fdBack
                 anchors.left: parent.left
                 anchors.verticalCenter: parent.verticalCenter
@@ -6135,7 +6136,7 @@ PluginComponent {
                 anchors.left: parent.left
                 anchors.verticalCenter: parent.verticalCenter
                 spacing: Theme.spacingXS
-                DankIcon {
+                DIcon {
                     anchors.verticalCenter: parent.verticalCenter
                     name: fdv.aiExpanded ? "expand_more" : "chevron_right"
                     size: Theme.iconSize - 6
@@ -6153,7 +6154,7 @@ PluginComponent {
                 anchors.right: parent.right
                 anchors.verticalCenter: parent.verticalCenter
                 spacing: 0
-                DankActionButton {
+                DActionButton {
                     buttonSize: 24
                     iconName: "delete"
                     iconSize: 14
@@ -6163,7 +6164,7 @@ PluginComponent {
                     tooltipText: "Delete this conversation"
                     onClicked: fdv.confirmingClear = true
                 }
-                DankActionButton {
+                DActionButton {
                     buttonSize: 24
                     iconName: "refresh"
                     iconSize: 14
@@ -6218,7 +6219,7 @@ PluginComponent {
                             id: doClearRow
                             anchors.centerIn: parent
                             spacing: Theme.spacingXS
-                            DankIcon { anchors.verticalCenter: parent.verticalCenter; name: "delete"; size: Theme.iconSize - 6; color: Theme.error }
+                            DIcon { anchors.verticalCenter: parent.verticalCenter; name: "delete"; size: Theme.iconSize - 6; color: Theme.error }
                             StyledText { anchors.verticalCenter: parent.verticalCenter; text: "Delete"; font.pixelSize: Theme.fontSizeSmall; font.weight: Font.Medium; color: Theme.error }
                         }
                         MouseArea {
@@ -6318,7 +6319,7 @@ PluginComponent {
                                                 x: Theme.spacingS
                                                 height: visible ? intHintText.implicitHeight : 0
                                                 spacing: 3
-                                                DankIcon {
+                                                DIcon {
                                                     anchors.verticalCenter: parent.verticalCenter
                                                     name: "terminal"
                                                     size: Theme.fontSizeSmall
@@ -6358,7 +6359,7 @@ PluginComponent {
                                                     anchors.rightMargin: Theme.spacingXS
                                                     anchors.verticalCenter: parent.verticalCenter
                                                     spacing: 0
-                                                    DankActionButton {
+                                                    DActionButton {
                                                         buttonSize: 26
                                                         iconName: "content_copy"
                                                         iconSize: 14
@@ -6368,7 +6369,7 @@ PluginComponent {
                                                     }
                                                     // Inline run — hidden for commands the AI
                                                     // flagged interactive ("$! "), which need a TTY.
-                                                    DankActionButton {
+                                                    DActionButton {
                                                         visible: !modelData.interactive
                                                         buttonSize: 26
                                                         iconName: "play_arrow"
@@ -6382,7 +6383,7 @@ PluginComponent {
                                                             root.runAiCommandInline(modelData.value);
                                                         }
                                                     }
-                                                    DankActionButton {
+                                                    DActionButton {
                                                         buttonSize: 26
                                                         iconName: "open_in_new"
                                                         iconSize: 15
@@ -6418,7 +6419,7 @@ PluginComponent {
             Row {
                 anchors.centerIn: parent
                 spacing: Theme.spacingS
-                DankIcon {
+                DIcon {
                     id: aiSpinner
                     anchors.verticalCenter: parent.verticalCenter
                     name: "progress_activity"
@@ -6461,7 +6462,7 @@ PluginComponent {
             Row {
                 width: parent.width
                 spacing: Theme.spacingXS
-                DankTextField {
+                DTextField {
                     id: followupField
                     width: parent.width - followupSend.width - Theme.spacingXS
                     height: 36
@@ -6474,7 +6475,7 @@ PluginComponent {
                         }
                     }
                 }
-                DankActionButton {
+                DActionButton {
                     id: followupSend
                     buttonSize: 34
                     iconName: "send"
@@ -6507,7 +6508,7 @@ PluginComponent {
                 anchors.rightMargin: Theme.spacingXS
                 anchors.verticalCenter: parent.verticalCenter
                 spacing: Theme.spacingXS
-                DankIcon {
+                DIcon {
                     anchors.verticalCenter: parent.verticalCenter
                     name: fdv.outputExpanded ? "expand_more" : "chevron_right"
                     size: Theme.iconSize - 6
@@ -6520,7 +6521,7 @@ PluginComponent {
                     font.weight: Font.Medium
                     color: Theme.surfaceVariantText
                 }
-                DankIcon {
+                DIcon {
                     id: outSpinner
                     anchors.verticalCenter: parent.verticalCenter
                     visible: root.aiRunning
@@ -6542,7 +6543,7 @@ PluginComponent {
                     color: root.aiRunExit === 0 ? Theme.primary : Theme.error
                 }
             }
-            DankActionButton {
+            DActionButton {
                 id: outCancel
                 anchors.right: parent.right
                 anchors.verticalCenter: parent.verticalCenter
@@ -6613,7 +6614,7 @@ PluginComponent {
                 anchors.left: parent.left
                 anchors.verticalCenter: parent.verticalCenter
                 spacing: Theme.spacingXS
-                DankIcon {
+                DIcon {
                     anchors.verticalCenter: parent.verticalCenter
                     visible: fdv.logText !== ""
                     name: fdv.logExpanded ? "expand_more" : "chevron_right"
@@ -6690,7 +6691,7 @@ PluginComponent {
             id: popout
             showCloseButton: false
 
-            // Track the popout's REAL visibility. DankPopout keeps this content
+            // Track the popout's REAL visibility. DPopout keeps this content
             // loaded across open/close (only shouldBeVisible toggles), so the old
             // onCompleted/onDestruction latch went stale — leaving popoutOpen
             // stuck true and swallowing the first click of the opposite button.
@@ -6804,7 +6805,7 @@ PluginComponent {
                 Item {
                     width: hv.contentWidth
                     height: 40
-                    DankActionButton {
+                    DActionButton {
                         id: heldBack
                         anchors.left: parent.left
                         anchors.verticalCenter: parent.verticalCenter
@@ -6842,7 +6843,7 @@ PluginComponent {
                         font.pixelSize: Theme.fontSizeMedium
                     }
 
-                    DankListView {
+                    DListView {
                         anchors.fill: parent
                         anchors.margins: Theme.spacingS
                         visible: root.heldEntries.length > 0
@@ -6899,7 +6900,7 @@ PluginComponent {
                                     elide: Text.ElideRight
                                 }
                             }
-                            DankActionButton {
+                            DActionButton {
                                 id: unholdBtn
                                 anchors.right: parent.right
                                 anchors.rightMargin: Theme.spacingXS
